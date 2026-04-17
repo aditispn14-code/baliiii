@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bali Trip — April 21–27, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5EFE0;
+    --sand-dark: #EDE3CC;
+    --ocean: #1A5C6B;
+    --ocean-light: #2A7A8C;
+    --ocean-pale: #D4E9ED;
+    --jungle: #2D5016;
+    --jungle-light: #4A7C25;
+    --jungle-pale: #D6E8C4;
+    --gold: #C49A3C;
+    --gold-light: #E8C46A;
+    --gold-pale: #FAF0D0;
+    --coral: #C45A3C;
+    --coral-pale: #FAE0D8;
+    --purple: #5A3C7A;
+    --purple-pale: #EAE0F5;
+    --ink: #1A1410;
+    --ink-mid: #4A3C2C;
+    --ink-light: #8A7A6A;
+    --white: #FDFAF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+    background: var(--ocean);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(44,112,60,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(196,154,60,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 100% at 50% 50%, rgba(26,92,107,0.9) 0%, #0D3340 100%);
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-waves {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-pills {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-pill {
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.8);
+    backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s 1.4s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s 1.4s infinite;
+  }
+
+  /* ── REGION BANDS ── */
+  .region-band {
+    padding: 0.6rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .region-band.ubud { background: var(--jungle); color: var(--jungle-pale); }
+  .region-band.nusa { background: var(--ocean); color: var(--ocean-pale); }
+  .region-band.seminyak { background: var(--gold); color: var(--gold-pale); }
+  .region-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  /* ── MAIN NAV ── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,239,224,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,20,16,0.08);
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .sticky-nav::-webkit-scrollbar { display: none; }
+  .nav-inner {
+    display: flex;
+    gap: 0;
+    min-width: max-content;
+  }
+  .nav-btn {
+    padding: 0.9rem 1.1rem;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active { color: var(--ocean); border-bottom-color: var(--ocean); }
+
+  /* ── SECTIONS ── */
+  .day-section { display: none; animation: fadeIn 0.3s ease; }
+  .day-section.active { display: block; }
+
+  /* ── DAY HEADER ── */
+  .day-hero {
+    padding: 3rem 1.5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .day-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--sand-dark);
+    line-height: 1;
+    margin-bottom: -0.5rem;
+  }
+  .day-title-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+  .day-subtitle {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--sand-dark) 5%, var(--sand-dark) 95%, transparent);
+  }
+  .t-item {
+    position: relative;
+    margin-bottom: 1.8rem;
+    padding: 1.2rem 1.4rem;
+    border-radius: 12px;
+    background: var(--white);
+    border: 1px solid rgba(26,20,16,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .t-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(26,20,16,0.08);
+  }
+  .t-item::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 1.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--sand);
+  }
+  .t-item.type-activity::before { background: var(--ocean); border-color: var(--ocean-pale); }
+  .t-item.type-addon::before { background: var(--gold); border-color: var(--gold-pale); }
+  .t-item.type-meal::before { background: var(--coral); border-color: var(--coral-pale); width:12px;height:12px;left:-2.6rem;top:1.35rem; }
+  .t-item.type-cousins::before { background: var(--purple); border-color: var(--purple-pale); }
+  .t-item.type-note::before { background: var(--ink-light); border-color: var(--sand-dark); }
+  .t-item.type-special::before { background: var(--gold); border-color: var(--gold-pale); width:14px;height:14px;left:-2.7rem;top:1.3rem; box-shadow: 0 0 0 3px var(--gold-pale); }
+  .t-item.type-meal { border-left: 3px solid var(--coral); }
+  .t-item.type-cousins { border-left: 3px solid var(--purple); }
+  .t-item.type-special { border-left: 3px solid var(--gold); }
+
+  .t-time {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.3rem;
+  }
+  .t-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+  .t-desc {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .t-badges {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.7rem;
+  }
+  .badge {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+  }
+  .badge-inc { background: var(--jungle-pale); color: var(--jungle); }
+  .badge-add { background: var(--gold-pale); color: #7A5A00; }
+  .badge-cousins { background: var(--purple-pale); color: var(--purple); }
+  .badge-book { background: var(--coral-pale); color: var(--coral); }
+  .badge-opt { background: var(--sand-dark); color: var(--ink-light); }
+  .badge-food { background: #FFF0D8; color: #8A5000; }
+  .badge-fam { background: #FDE8F5; color: #8A0050; }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .info-ocean { background: var(--ocean-pale); color: var(--ocean); border-left: 3px solid var(--ocean); }
+  .info-jungle { background: var(--jungle-pale); color: var(--jungle); border-left: 3px solid var(--jungle-light); }
+  .info-gold { background: var(--gold-pale); color: #7A5A00; border-left: 3px solid var(--gold); }
+  .info-coral { background: var(--coral-pale); color: var(--coral); border-left: 3px solid var(--coral); }
+  .info-pink { background: #FDE8F5; color: #8A0050; border-left: 3px solid #D4537E; }
+
+  /* ── MEALS SUMMARY ── */
+  .meals-summary {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.7rem;
+  }
+  .meal-row {
+    background: var(--white);
+    border: 1px solid rgba(26,20,16,0.06);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .meal-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .meal-row-day {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 2px;
+  }
+  .meal-row-name {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* ── BOOKING LIST ── */
+  .booking-section {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .booking-grid { display: grid; gap: 0.5rem; }
+  .booking-item {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .booking-urgent { background: var(--coral-pale); color: var(--coral); }
+  .booking-soon { background: var(--gold-pale); color: #7A5A00; }
+
+  /* ── LEGEND ── */
+  .legend {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 0;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    font-size: 0.72rem;
+    color: var(--ink-light);
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    border-top: 1px solid var(--sand-dark);
+  }
+  footer span { color: var(--ocean); font-weight: 500; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <svg class="hero-waves" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="#F5EFE0" opacity="0.4"/>
+    <path d="M0,80 C480,20 960,100 1440,80 L1440,120 L0,120 Z" fill="#F5EFE0" opacity="0.6"/>
+    <path d="M0,100 C400,60 1000,120 1440,100 L1440,120 L0,120 Z" fill="#F5EFE0"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">21 – 27 April 2026 · 9 Travellers</div>
+    <h1 class="hero-title"><em>Bali</em></h1>
+    <p class="hero-sub">Ubud · Nusa Penida · Seminyak · Silver Bali 26</p>
+    <div class="hero-pills">
+      <span class="hero-pill">🌴 Ubud Jungle</span>
+      <span class="hero-pill">🌋 Mt Batur Trek</span>
+      <span class="hero-pill">🏝️ Nusa Penida</span>
+      <span class="hero-pill">🎊 25th Anniversary</span>
+      <span class="hero-pill">🏖️ Seminyak</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- LEGEND -->
+<div class="legend">
+  <span class="legend-item"><span class="legend-dot" style="background:var(--ocean)"></span>Activity / Transfer</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Add-on / Upgrade</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--coral)"></span>Meal</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>Cousins only</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--ink-light)"></span>Note</span>
+  <span class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Special / Anniversary</span>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showDay('d1',this)">Day 1 · Arrival</button>
+    <button class="nav-btn" onclick="showDay('d2',this)">Day 2 · Rafting + ATV</button>
+    <button class="nav-btn" onclick="showDay('d3',this)">Day 3 · Batur + Waterfalls</button>
+    <button class="nav-btn" onclick="showDay('d4',this)">Day 4 · Nusa Penida</button>
+    <button class="nav-btn" onclick="showDay('d5',this)">Day 5 · Diamond Beach</button>
+    <button class="nav-btn" onclick="showDay('d6',this)">Day 6 · Anniversary</button>
+    <button class="nav-btn" onclick="showDay('d7',this)">Day 7 · Depart</button>
+    <button class="nav-btn" onclick="showDay('book',this)">📋 Book These</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ DAY 1 ═══════════════════════════════ -->
+<section class="day-section active" id="d1">
+  <div class="region-band ubud"><div class="region-dot"></div>Ubud — Night 1 of 3</div>
+  <div class="day-hero">
+    <div class="day-number">01</div>
+    <h2 class="day-title-main">Arrival</h2>
+    <p class="day-subtitle">April 21 · Land 6:00–6:30 PM · Arrive Ubud ~8 PM · First Bali dinner</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-activity">
+        <div class="t-time">6:00 – 6:30 PM</div>
+        <div class="t-title">✈️ Land at Ngurah Rai Airport</div>
+        <div class="t-desc">Clear immigration, collect luggage, meet your transfer. Bali at dusk — the warmth hits you the moment you step out.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package transfer</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">6:30 – 8:00 PM</div>
+        <div class="t-title">🚗 Transfer to Ubud (~1.5 hrs)</div>
+        <div class="t-desc">~1.5 hr drive through the island. Check into villa, freshen up. Ubud at night smells of incense and frangipani — magical first impression.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">~8:30 PM · Dinner</div>
+        <div class="t-title">🍽️ Dinner — TBD</div>
+        <div class="t-desc">Restaurant to be confirmed. First meal in Bali!</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-note">
+        <div class="t-time">After dinner</div>
+        <div class="t-title">🌙 Call it a day</div>
+        <div class="t-desc">Early night — Day 2 is a very full day. Sleep well!</div>
+        <div class="t-badges"><span class="badge badge-opt">Rest up</span></div>
+      </div>
+    </div>
+    <div class="info-box info-ocean">💡 Pack light for today — villa breakfast is included every morning in Ubud. Set an early alarm for Day 2!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 2 ═══════════════════════════════ -->
+<section class="day-section" id="d2">
+  <div class="region-band ubud"><div class="region-dot"></div>Ubud — Night 2 of 3</div>
+  <div class="day-hero">
+    <div class="day-number">02</div>
+    <h2 class="day-title-main">Rafting + ATV + Mario Kart + Ubud Market</h2>
+    <p class="day-subtitle">April 22 · Action-packed day · Rafting · ATV · Shopping · Dinner out</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-meal">
+        <div class="t-time">8:00 – 9:00 AM · Breakfast</div>
+        <div class="t-title">🥐 Breakfast — on the way to rafting</div>
+        <div class="t-desc">Quick breakfast en route. Fuel up well — long, exciting day ahead!</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-addon">
+        <div class="t-time">9:00 AM – 3:30/4:00 PM · ~6–7 hours combined</div>
+        <div class="t-title">🌊🏍️ Rafting + ATV — Combined</div>
+        <div class="t-desc">Bali's best rafting through a lush jungle gorge on the Ayung River (Grade 2–3, suitable for everyone including parents), combined with an ATV ride through rice terraces, jungle paths, and river crossings. Both activities done back to back. Book with Mason Adventures or Sobek. ~₹4500–6000/person combined.</div>
+        <div class="t-badges"><span class="badge badge-add">Book in advance</span><span class="badge badge-fam">All 9</span></div>
+      </div>
+      <div class="t-item type-addon">
+        <div class="t-time">~3:30 – 4:30 PM · ~1 hour</div>
+        <div class="t-title">🏎️ Mario Kart Bali</div>
+        <div class="t-desc">Located very close to the rafting/ATV area — perfect to slot in right after. Go-kart track with great energy. ~25 min ride there. Won't take more than an hour. Fun wind-down after the adventure activities!</div>
+        <div class="t-badges"><span class="badge badge-add">Book/check availability</span><span class="badge badge-fam">All 9</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">~5:00 – 6:30 PM</div>
+        <div class="t-title">🛍️ Ubud Market</div>
+        <div class="t-desc">~25 min ride from Mario Kart. Arrive at 5 PM. Browse and shop — batik, silver jewellery, wood carvings, sarongs, spices, art. Prices are negotiable, so bargain away! Great for souvenirs and gifts.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">~7:00 PM · Dinner</div>
+        <div class="t-title">🍽️ Dinner — TBD (near Ubud)</div>
+        <div class="t-desc">Restaurant to be confirmed. Head to a good restaurant in or near Ubud after the market.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+    </div>
+    <div class="info-box info-gold">⚠️ Long but brilliantly sequenced day. Rafting + ATV → Mario Kart → Ubud Market → Dinner. Rest well tonight — cousins have a 2 AM start on Day 3!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 3 ═══════════════════════════════ -->
+<section class="day-section" id="d3">
+  <div class="region-band ubud"><div class="region-dot"></div>Ubud — Night 3 · Pack for Nusa Penida tonight</div>
+  <div class="day-hero">
+    <div class="day-number">03</div>
+    <h2 class="day-title-main">Batur Trek + Cave Tubing + Waterfalls + Kretya</h2>
+    <p class="day-subtitle">April 23 · Cousins: 2 AM Batur trek · All: Cave tubing · Waterfalls · Kretya evening</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-cousins">
+        <div class="t-time">2:00 AM — Cousins only</div>
+        <div class="t-title">🌋 Mount Batur Sunrise Trek</div>
+        <div class="t-desc">Guide picks up at 2 AM. Summit by ~5:30 AM for sunrise over the volcanic crater and Lake Batur — one of the most breathtaking views in all of Southeast Asia. Book a certified local guide 3–5 days in advance. ~₹2500–4000/person.</div>
+        <div class="t-badges"><span class="badge badge-cousins">Cousins only</span><span class="badge badge-book">Book 3–5 days ahead</span></div>
+      </div>
+      <div class="t-item type-cousins">
+        <div class="t-time">~9:00 – 9:30 AM — Cousins return</div>
+        <div class="t-title">🍱 Cousins return with food for parents</div>
+        <div class="t-desc">Cousins back from trek ~9 AM. Pick up or bring breakfast/food for parents on the way back. Freshen up and rest briefly before the family activities begin.</div>
+        <div class="t-badges"><span class="badge badge-cousins">Cousins → Family</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">11:00 AM – 2:00 PM · ~3 hours · All together</div>
+        <div class="t-title">🕳️ Cave Tubing — with Lunch</div>
+        <div class="t-desc">Float through stunning caves on inflatable tubes — a unique Bali experience. Lunch included during the activity. Fun for the whole family, including parents. ~₹1500–2000/person.</div>
+        <div class="t-badges"><span class="badge badge-add">Book in advance</span><span class="badge badge-fam">Whole family</span><span class="badge badge-food">Lunch included</span></div>
+      </div>
+      <div class="t-item type-addon">
+        <div class="t-time">2:00 – 4:00 PM · ~2 hour window</div>
+        <div class="t-title">💦 Waterfall Hopping</div>
+        <div class="t-desc">Choose 2–3 from: Kanta Lampo Waterfall, Sumampan Waterfall, Uma Anyan Waterfall — or any other beautiful waterfall nearby. All are close together and easy to visit within the 2-hour window. Stunning in the afternoon light.</div>
+        <div class="t-badges"><span class="badge badge-opt">Any 2–3 from options</span><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">4:00 – 7:00/8:00 PM · ~3–4 hours</div>
+        <div class="t-title">🏘️ Kretya — Explore, eat, hang out</div>
+        <div class="t-desc">Head to Kretya for the late afternoon and evening. Eat something, explore the area, enjoy the vibe. Great 3–4 hour window to relax after the action-heavy day.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">Dinner</div>
+        <div class="t-title">🍽️ Dinner — TBD</div>
+        <div class="t-desc">Restaurant to be confirmed.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-note">
+        <div class="t-time">After dinner</div>
+        <div class="t-title">🧳 Pack bags for Nusa Penida · Early night</div>
+        <div class="t-desc">6 AM pickup tomorrow from Ubud villa. Pack tonight — pack light for the island. Cousins, skip nightlife tonight. You're heading to Nusa Penida early!</div>
+        <div class="t-badges"><span class="badge badge-opt">Important!</span></div>
+      </div>
+    </div>
+    <div class="info-box info-jungle">✅ Cousins: 2 AM trek + full family day on the same day sounds extreme but works — adrenaline carries you through. Pack for Nusa Penida tonight — early departure tomorrow!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 4 ═══════════════════════════════ -->
+<section class="day-section" id="d4">
+  <div class="region-band nusa"><div class="region-dot"></div>Nusa Penida — Overnight on the island</div>
+  <div class="day-hero">
+    <div class="day-number">04</div>
+    <h2 class="day-title-main">West Nusa Penida</h2>
+    <p class="day-subtitle">April 24 · Sanur Ferry · Kelingking · Broken Beach · Snorkeling · Island overnight</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-meal">
+        <div class="t-time">Light breakfast · Before 6 AM pickup</div>
+        <div class="t-title">🥐 Light breakfast before departure</div>
+        <div class="t-desc">Quick bite at villa or grab fruit at Sanur port — small warungs open from early morning.</div>
+        <div class="t-badges"><span class="badge badge-inc">Villa</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">6:00 AM</div>
+        <div class="t-title">🚗 Pickup from Ubud → Sanur Port (~1 hr)</div>
+        <div class="t-desc">Transfer included. Boat departs 8 AM sharp — don't be late! Anyone prone to seasickness — take medicine before boarding.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">8:00 AM → 9:00 AM</div>
+        <div class="t-title">🚢 Fast Boat to Nusa Penida</div>
+        <div class="t-desc">~45 minutes. Check in to island accommodation on arrival. Drop bags and head straight to the west coast tour.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">9:30 AM</div>
+        <div class="t-title">💙 Kelingking Beach Viewpoint</div>
+        <div class="t-desc">The iconic T-Rex cliff — most photographed spot in Nusa Penida. The viewpoint alone is stunning. Hike down to the beach is very steep (45 min each way) but absolutely worth it for the young ones. Parents can wait at the top with equally jaw-dropping views.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package ✓</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">12:00 PM</div>
+        <div class="t-title">🏖️ Broken Beach + Angel Billabong</div>
+        <div class="t-desc">Natural rock arch framing the ocean + brilliant emerald natural pool. Stunning in afternoon light.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package ✓</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">Lunch · Included</div>
+        <div class="t-title">🍽️ Indian menu lunch — provided by tour</div>
+        <div class="t-desc">Package includes one veg + one non-veg main course + refreshment. Indian menu — comfortable for the whole group!</div>
+        <div class="t-badges"><span class="badge badge-inc">Package ✓</span><span class="badge badge-food">Veg included</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">2:30 PM</div>
+        <div class="t-title">🤿 Snorkeling — Pontoon with Guide</div>
+        <div class="t-desc">1 point included. Request Manta Point for manta ray sightings — truly incredible. Crystal Bay for brilliant coral and tropical fish. Ask your agent to upgrade to 2–3 points (worth it since you're staying overnight).</div>
+        <div class="t-badges"><span class="badge badge-inc">Package ✓</span><span class="badge badge-add">Upgrade to more points recommended</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">Dinner · Island evening</div>
+        <div class="t-title">🍽️ Dinner — Local warung on Nusa Penida</div>
+        <div class="t-desc">Fresh local seafood at a warung. Ask your accommodation to recommend the best nearby spot. Veg options always available: nasi goreng, gado-gado, tempeh, tofu curry.</div>
+        <div class="t-badges"><span class="badge badge-food">Veg options</span><span class="badge badge-opt">Ask accommodation</span></div>
+      </div>
+    </div>
+    <div class="info-box info-ocean">✅ The overnight stay is what makes this day special. No stressful 4 PM rush back to the ferry. Wake up tomorrow for Diamond Beach!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 5 ═══════════════════════════════ -->
+<section class="day-section" id="d5">
+  <div class="region-band nusa"><div class="region-dot"></div>Nusa Penida morning → Seminyak afternoon onwards</div>
+  <div class="day-hero">
+    <div class="day-number">05</div>
+    <h2 class="day-title-main">Diamond Beach → Ferry → Uluwatu → Seminyak → Finns</h2>
+    <p class="day-subtitle">April 25 · East Nusa Penida · Ferry back · Seminyak · Uluwatu · Malini · Cousins: Finns</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-meal">
+        <div class="t-time">Breakfast · Island accommodation</div>
+        <div class="t-title">🥐 Breakfast at island stay</div>
+        <div class="t-desc">Most Nusa Penida guesthouses include a simple breakfast. Fuel up properly before Diamond Beach!</div>
+        <div class="t-badges"><span class="badge badge-inc">Accommodation</span></div>
+      </div>
+      <div class="t-item type-addon">
+        <div class="t-time">7:30 AM</div>
+        <div class="t-title">🏖️ Diamond Beach + Atuh Beach</div>
+        <div class="t-desc">Hire a local island driver for 2–3 hrs. Diamond Beach is jaw-dropping — brilliant white sand between dramatic limestone cliffs with deep turquoise water. Atuh Beach nearby is equally beautiful. Morning light is perfect here. Only possible because you stayed overnight!</div>
+        <div class="t-badges"><span class="badge badge-add">Hire local driver on island</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">11:00 AM</div>
+        <div class="t-title">🚢 Ferry back to Sanur</div>
+        <div class="t-desc">~45 min ferry back to Sanur. Transfer onward from Sanur.</div>
+        <div class="t-badges"><span class="badge badge-inc">Package</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">~2:00 PM · Lunch</div>
+        <div class="t-title">🍽️ Lunch — TBD</div>
+        <div class="t-desc">Lunch stop to be confirmed. Time to eat properly after the island morning.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">~3:00 PM</div>
+        <div class="t-title">🏖️ Seminyak Beach</div>
+        <div class="t-desc">Head to Seminyak Beach. Stretch out, walk along the shore, soak in the vibe. Beautiful golden light in the afternoon.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">~4:00 PM</div>
+        <div class="t-title">🚗 Head to Uluwatu</div>
+        <div class="t-desc">~45–50 min drive from Seminyak to Uluwatu. Head down to catch the sunset views and Malini dinner.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">5:30 – 6:00 PM · Dinner</div>
+        <div class="t-title">🍽️ Malini Uluwatu · Cliffside Sunset Dining</div>
+        <div class="t-desc">Spectacular cliffside restaurant near Uluwatu Temple. Sunset ocean views. Veg options available — spring rolls, veg fried rice, salads, pasta. Breathtaking setting. Arrive in time for the sunset!</div>
+        <div class="t-badges"><span class="badge badge-food">Veg options ✓</span><span class="badge badge-fam">Whole family</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">7:00 – 9:30 PM</div>
+        <div class="t-title">🌙 Evening at Uluwatu</div>
+        <div class="t-desc">Explore Uluwatu after dinner — Kecak fire dance at the temple (check timing), clifftop walks, or just enjoy the views. TBD on specific plans here.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span><span class="badge badge-opt">TBD</span></div>
+      </div>
+      <div class="t-item type-note">
+        <div class="t-time">~9:30 PM</div>
+        <div class="t-title">🚗 Parents return home</div>
+        <div class="t-desc">Parents head back to the villa after the evening. Rest well — Anniversary Day tomorrow!</div>
+        <div class="t-badges"><span class="badge badge-fam">Parents</span></div>
+      </div>
+      <div class="t-item type-cousins">
+        <div class="t-time">10:00 PM onwards — Cousins only</div>
+        <div class="t-title">🎉 Finns Beach Club, Canggu</div>
+        <div class="t-desc">Massive venue — multiple pools, great DJ sets, electric atmosphere. Open till late. Book a table in advance. The big cousins night before Anniversary Day!</div>
+        <div class="t-badges"><span class="badge badge-cousins">Cousins only</span><span class="badge badge-book">Book ahead</span></div>
+      </div>
+    </div>
+    <div class="info-box info-ocean">✅ Beautiful transition day — adventurous island morning, relaxed afternoon in Seminyak, then sunset dinner at Malini. Parents wind down, cousins head to Finns!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 6 ═══════════════════════════════ -->
+<section class="day-section" id="d6">
+  <div class="region-band seminyak"><div class="region-dot"></div>Seminyak — Night 6 · 🎊 25th Anniversary</div>
+  <div class="day-hero">
+    <div class="day-number">06</div>
+    <h2 class="day-title-main">The Anniversary Day</h2>
+    <p class="day-subtitle">April 26 · Parents: Spa + Food + Shopping · Cousins: Beach Club + Finns · Anniversary Dinner</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-meal">
+        <div class="t-time">Morning · Breakfast</div>
+        <div class="t-title">🥐 Breakfast together — nearby</div>
+        <div class="t-desc">Everyone together for breakfast nearby. Relaxed start to the anniversary day. No rush.</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span></div>
+      </div>
+
+      <!-- SPLIT: Parents vs Cousins -->
+      <div class="t-item type-activity">
+        <div class="t-time">After breakfast — Group splits</div>
+        <div class="t-title">🔀 Parents and Cousins split for the day</div>
+        <div class="t-desc">Parents head to spa, food, and shopping. Cousins head to beach clubs. Reunite in the evening for the anniversary dinner.</div>
+        <div class="t-badges"><span class="badge badge-fam">Splits here</span></div>
+      </div>
+
+      <!-- Parents track -->
+      <div class="t-item type-addon">
+        <div class="t-time">Morning onwards · ~3–4 hours · Parents</div>
+        <div class="t-title">💆 Spa — Parents (drop-off)</div>
+        <div class="t-desc">Cousins drop parents at a good spa. Traditional Balinese massage + scrub — 3 to 4 hours. Prana Spa (stunning Moroccan palace setting, beautiful couples packages — perfect anniversary treat) or Bodyworks. Book in advance. ~₹1500–3000/person.</div>
+        <div class="t-badges"><span class="badge badge-book">Book in advance</span><span class="badge badge-fam">Parents</span></div>
+      </div>
+      <div class="t-item type-meal">
+        <div class="t-time">Post-spa · Afternoon · Parents</div>
+        <div class="t-title">🍽️ Food — Parents (post spa)</div>
+        <div class="t-desc">Parents have a leisurely meal after the spa. Time to relax and enjoy the afternoon at their own pace.</div>
+        <div class="t-badges"><span class="badge badge-fam">Parents</span></div>
+      </div>
+      <div class="t-item type-activity">
+        <div class="t-time">Afternoon · Parents</div>
+        <div class="t-title">🛍️ Shopping — Parents</div>
+        <div class="t-desc">Seminyak Square, Jalan Kayu Aya (Oberoi), Jalan Laksmana — resort wear, batik, silver jewellery, home decor, Bali essentials. Great for last-minute gifts.</div>
+        <div class="t-badges"><span class="badge badge-fam">Parents</span></div>
+      </div>
+
+      <!-- Cousins track -->
+      <div class="t-item type-cousins">
+        <div class="t-time">Morning / Afternoon · Cousins</div>
+        <div class="t-title">🏖️ Beach Club — Morning (La Brisa or any pick)</div>
+        <div class="t-desc">Cousins head to La Brisa Beach Club or any great morning beach club. Pool, sun, vibes. La Brisa is one of Seminyak/Canggu's most beautiful clubs — bamboo structures, incredible ocean views. Enjoy the morning freely.</div>
+        <div class="t-badges"><span class="badge badge-cousins">Cousins only</span><span class="badge badge-book">Book ahead</span></div>
+      </div>
+      <div class="t-item type-cousins">
+        <div class="t-time">Evening · 3–4 hours · Cousins</div>
+        <div class="t-title">🎉 Finns Beach Club — Evening session</div>
+        <div class="t-desc">Cousins head to Finns for the evening session — 3 to 4 hours. Massive venue, multiple pools, great DJ sets. Electric atmosphere before the anniversary dinner.</div>
+        <div class="t-badges"><span class="badge badge-cousins">Cousins only</span><span class="badge badge-book">Book ahead</span></div>
+      </div>
+
+      <!-- Reunite for dinner -->
+      <div class="t-item type-special">
+        <div class="t-time">Dinner · 🎊 25th Anniversary</div>
+        <div class="t-title">🕯️ Anniversary Dinner — TBD</div>
+        <div class="t-desc">Everyone together for the big anniversary dinner. Restaurant to be confirmed — proper fine dining for this special occasion. Call directly, mention it's a 25th wedding anniversary and you're a group of 9 — they will arrange flowers, cake, and a special table setup. Balinese hospitality is genuinely warm!</div>
+        <div class="t-badges"><span class="badge badge-fam">Whole family</span><span class="badge badge-book">Book well in advance · Mention anniversary!</span></div>
+      </div>
+    </div>
+    <div class="info-box info-pink">🎂 When booking the anniversary dinner — call the restaurant directly (not just online). Tell them it's a 25th wedding anniversary and you're a group of 9. They'll make it extra special at no extra cost. Book this week!</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DAY 7 ═══════════════════════════════ -->
+<section class="day-section" id="d7">
+  <div class="region-band seminyak"><div class="region-dot"></div>Seminyak → Ngurah Rai Airport</div>
+  <div class="day-hero">
+    <div class="day-number">07</div>
+    <h2 class="day-title-main">Departure</h2>
+    <p class="day-subtitle">April 27 · Early morning · Airport 30–40 min away · Pack the night before!</p>
+  </div>
+  <div class="timeline-wrap">
+    <div class="timeline">
+      <div class="t-item type-activity">
+        <div class="t-time">Early morning</div>
+        <div class="t-title">✈️ Transfer to Ngurah Rai Airport</div>
+        <div class="t-desc">Leave villa 2.5–3 hrs before flight. Traffic to airport can be unpredictable — always leave buffer. Pack everything the night before!</div>
+        <div class="t-badges"><span class="badge badge-inc">Package transfer</span></div>
+      </div>
+      <div class="t-item type-note">
+        <div class="t-time">Airport</div>
+        <div class="t-title">☕ Last-minute gifts at the airport</div>
+        <div class="t-desc">Ngurah Rai airport has great shopping. Best picks: Bali coffee (Kopi Bali House), premium luwak coffee (JJ Royal), Bali chocolate (Cacao65). Much cheaper here than buying abroad. Set 3 alarms and don't oversleep!</div>
+        <div class="t-badges"><span class="badge badge-opt">Gift tip</span></div>
+      </div>
+    </div>
+    <div class="info-box info-ocean">💡 Set multiple alarms. Bali energy is real — people chronically oversleep on departure day. Don't be those people! 😄 Have an amazing trip! 🌴</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ BOOKINGS ═══════════════════════════════ -->
+<section class="day-section" id="book">
+  <div class="day-hero">
+    <div class="day-number" style="font-size:3rem">📋</div>
+    <h2 class="day-title-main">Book These Before You Fly</h2>
+    <p class="day-subtitle">Everything that needs advance booking — sorted by urgency</p>
+  </div>
+  <div class="booking-section">
+    <h3 class="section-heading">🔴 Book Immediately</h3>
+    <div class="booking-grid">
+      <div class="booking-item booking-urgent">🕯️ Anniversary Dinner — Call directly, group of 9, mention 25th anniversary. Book well in advance. Day 6 evening.</div>
+      <div class="booking-item booking-urgent">🌋 Mt Batur Sunrise Trek — Book certified guide 3–5 days ahead. Day 3, 2 AM pickup. Cousins only. ~₹2500–4000/person.</div>
+    </div>
+
+    <h3 class="section-heading" style="margin-top:1.5rem">🟡 Book Soon</h3>
+    <div class="booking-grid">
+      <div class="booking-item booking-soon">🌊🏍️ Rafting + ATV Combined — Mason Adventures or Sobek. Day 2, 9 AM. All 9. ~₹4500–6000/person combined.</div>
+      <div class="booking-item booking-soon">🏎️ Mario Kart Bali — Day 2, ~3:30–4:30 PM. Check availability and book in advance. All 9.</div>
+      <div class="booking-item booking-soon">🕳️ Cave Tubing — Day 3, 11 AM. All 9 including parents. ~₹1500–2000/person. Book in advance.</div>
+      <div class="booking-item booking-soon">💆 Spa for Parents — Prana Spa or Bodyworks. Day 6 morning/afternoon. ~3–4 hours. Book as group with advance notice.</div>
+      <div class="booking-item booking-soon">🏖️ La Brisa Beach Club — Cousins. Day 6 morning. Book a table/spot ahead.</div>
+      <div class="booking-item booking-soon">🎉 Finns Beach Club — Cousins. Day 5 night (10 PM+) and Day 6 evening (3–4 hrs). Book both sessions ahead online.</div>
+      <div class="booking-item booking-soon">🤿 Snorkeling upgrade — Ask your agent to upgrade from 1 point to 2–3 points on Day 4 (Manta Point + Crystal Bay).</div>
+    </div>
+
+    <div class="info-box info-coral" style="margin-top:1.5rem">💡 For the anniversary dinner — call the restaurant directly rather than booking online. Explain it's a 25th wedding anniversary with a group of 9. They will arrange flowers on the table, a surprise dessert or cake, and a special seating arrangement. This personal touch makes all the difference!</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Have a wonderful trip to <span>Bali</span> 🌴 April 21–27, 2026</p>
+  <p style="margin-top:0.4rem;font-size:0.65rem;opacity:0.5">9 adults · Ubud · Nusa Penida · Seminyak · Silver Bali 26 · 25th Anniversary</p>
+</footer>
+
+<script>
+  function showDay(id, el) {
+    document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    document.querySelector('.sticky-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
